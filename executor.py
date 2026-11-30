@@ -224,6 +224,62 @@ def create_batches(paths, batch_size):
         yield batch
 
 
+def run_safe_batch(runner, command, files, error_log):
+    full_command = command + files
+
+    result = runner(
+        full_command,
+        capture_output=True,
+        text=True
+    )
+
+    if result.returncode == 0:
+        try:
+            findings = json.loads(result.stdout or "[]")
+
+            if isinstance(findings, list):
+                return findings
+
+        except json.JSONDecodeError:
+            pass
+
+    # Split failed batches to isolate problematic files
+    if len(files) > 1:
+        middle = len(files) // 2
+
+        return (
+            run_safe_batch(
+                runner, command,
+                files[:middle], error_log
+            )
+            +
+            run_safe_batch(
+                runner, command,
+                files[middle:], error_log
+            )
+        )
+
+    # Record individual files that cannot be analyzed
+    error_log = Path(error_log)
+    error_log.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    with error_log.open("a", encoding="utf-8") as file:
+        file.write(
+            f"Failed Dockerfile: {files[0]}\n"
+            f"Error: {result.stderr}\n"
+            f"{'=' * 60}\n"
+        )
+
+    print(
+        f"Warning: Skipping failed Dockerfile: {files[0]}",
+        flush=True
+    )
+
+    return []
+
 # Function 3: Execute Hadolint
 def execute_hadolint(
     dockerfile_directory,
@@ -322,26 +378,15 @@ def execute_hadolint(
                 for path in batch
             )
 
-        result = runner(
-            command,
-            capture_output=True,
-            text=True
+        file_arguments = command[-len(batch):]
+        base_command = command[:-len(batch)]
+
+        findings = run_safe_batch(
+            runner,
+            base_command,
+            file_arguments,
+            Path(rules_file).parent / "hadolint_errors.txt"
         )
-
-        if result.returncode != 0:
-            raise RuntimeError(
-                f"Hadolint failed: {result.stderr}"
-            )
-
-        try:
-            findings = json.loads(
-                result.stdout or "[]"
-            )
-
-        except json.JSONDecodeError as error:
-            raise RuntimeError(
-                "Hadolint returned invalid JSON."
-            ) from error
 
         for finding in findings:
             rule = finding.get("code")

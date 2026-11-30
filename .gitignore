@@ -23,3 +23,7 @@ generate_prompts.py
 test_model.py
 Dockerfile.test
 inputs/
+outputs/*.db
+outputs/*.db-*
+outputs/*.csv.tmp
+test_crash_recovery.py
