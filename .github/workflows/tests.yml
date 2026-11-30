@@ -24,6 +24,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install pytest pypdf pyyaml pandas
 
+      - name: Download input PDFs
+        run: |
+          mkdir -p inputs
+          BASE=https://raw.githubusercontent.com/paser-group/continuous-secsoft/master/ssp-fall26/project
+          curl -fL "$BASE/docker-cis-v0.pdf" -o inputs/docker-cis-v0.pdf
+          curl -fL "$BASE/docker-cis-v1.pdf" -o inputs/docker-cis-v1.pdf
+          curl -fL "$BASE/docker-cis-v2.pdf" -o inputs/docker-cis-v2.pdf
+
       - name: Run all unit tests
         run: |
           python -m pytest tests/ -v
