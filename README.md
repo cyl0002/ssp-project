@@ -268,6 +268,31 @@ The recover_extraction.py script attempts to recover paraphrased security requir
 
 Recovered outputs are saved separately to preserve the original extraction results.
 
+## Full Extraction Results
+
+The extractor processed 117 detected CIS security requirements
+from each input document using 30 chunks per document and three
+prompting techniques.
+
+A total of 180 LLM responses were recorded.
+
+- Successfully parsed responses: 117 (65.00%)
+- Responses passing strict validation: 59 (32.78%)
+- Responses rejected after parsing: 58
+- Responses failing parsing or structure checks: 63
+- Element name differences: 22
+- Element requirement differences: 32
+
+Supplementary fuzzy-matching recovery identified 84 unique
+requirements for version 0 and 66 for version 1.
+
+The recovery process is supplementary and does not guarantee
+correct associations between KDEs and requirements.
+
+The extractor also supports checkpoint recovery, allowing
+previously recorded model responses to be reused after an
+interruption.
+
 ## Limitations
 
 - Gemma may generate inconsistent KDE names or incorrectly associate requirements with resources.
