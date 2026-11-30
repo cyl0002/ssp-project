@@ -190,10 +190,14 @@ def create_chunks(sections, batch_size=4):
 
 
 # Helper: Load the model only once
+
 @lru_cache(maxsize=1)
 def load_model():
     import torch
     from transformers import pipeline
+
+    torch.set_num_threads(4)
+    torch.set_num_interop_threads(1)
 
     return pipeline(
         "text-generation",
@@ -216,7 +220,8 @@ def generate_response(prompt):
 
     output = model(
         messages,
-        max_new_tokens=768,
+        max_new_tokens=512,
+        max_time=180,
         do_sample=False
     )
 
@@ -316,6 +321,57 @@ def validate_extracted_items(items, chunk):
 
     return validated
 
+
+def load_checkpoints(log_file):
+    path = Path(log_file)
+
+    if not path.exists():
+        return {}
+
+    content = path.read_text(encoding="utf-8")
+
+    checkpoints = {}
+
+    # Only process completed log entries
+    records = re.split(r"={60}", content)[:-1]
+
+    for record in records:
+        try:
+            document = record.split(
+                "*Input Document*", 1
+            )[1].split(
+                "*Prompt Used*", 1
+            )[0].strip()
+
+            prompt = record.split(
+                "*Prompt Used*", 1
+            )[1].split(
+                "*Prompt Type*", 1
+            )[0].strip()
+
+            prompt_type = record.split(
+                "*Prompt Type*", 1
+            )[1].split(
+                "*LLM Output*", 1
+            )[0].strip()
+
+            response = record.split(
+                "*LLM Output*", 1
+            )[1].strip()
+
+            key = (
+                document,
+                prompt_type,
+                prompt
+            )
+
+            checkpoints[key] = response
+
+        except IndexError:
+            continue
+
+    return checkpoints
+
 # Function 5: Extract KDEs and generate YAML
 def extract_kdes(
     pdf1,
@@ -338,6 +394,15 @@ def extract_kdes(
 
     results = {}
     logs = []
+
+    checkpoints = load_checkpoints(
+        output_dir / "llm_outputs.txt"
+    )
+
+    print(
+        f"Loaded {len(checkpoints)} saved responses.",
+        flush=True
+    )
 
     for filename, text in zip(
         (pdf1, pdf2),
@@ -363,6 +428,7 @@ def extract_kdes(
             flush=True
         )
 
+
         for index, chunk in enumerate(chunks, 1):
             for prompt_type, prompt_function in techniques.items():
 
@@ -373,7 +439,25 @@ def extract_kdes(
                 )
 
                 prompt = prompt_function(chunk)
-                response = generator(prompt)
+
+                checkpoint_key = (
+                    stem,
+                    prompt_type,
+                    prompt.strip()
+                )
+
+                cached = checkpoint_key in checkpoints
+
+                if cached:
+                    response = checkpoints[checkpoint_key]
+
+                    print(
+                        "Reusing saved response.",
+                        flush=True
+                    )
+
+                else:
+                    response = generator(prompt)
 
                 record = {
                     "model": MODEL_NAME,
@@ -385,11 +469,14 @@ def extract_kdes(
 
                 logs.append(record)
 
-                save_llm_outputs(
-                    [record],
-                    output_dir / "llm_outputs.txt",
-                    append=True
-                )
+                if not cached:
+                    save_llm_outputs(
+                        [record],
+                        output_dir / "llm_outputs.txt",
+                        append=True
+                    )
+
+                    checkpoints[checkpoint_key] = response
 
                 parsed = parse_response(response)
                 parsed = validate_extracted_items(parsed, chunk)
@@ -490,11 +577,6 @@ if __name__ == "__main__":
 
     output_path = Path(args.output)
     output_path.mkdir(parents=True, exist_ok=True)
-
-    (output_path / "llm_outputs.txt").write_text(
-        "",
-        encoding="utf-8"
-    )
 
     extract_kdes(
         args.pdf1,
