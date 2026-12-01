@@ -27,3 +27,8 @@ outputs/*.db
 outputs/*.db-*
 outputs/*.csv.tmp
 test_crash_recovery.py
+outputs/binary_test/
+outputs/binary_test_fixed/
+outputs/crash_test_errors.txt
+ssp-project-linux-x86_64.tar.gz
+ssp-project-results.tar.gz

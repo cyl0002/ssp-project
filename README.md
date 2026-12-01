@@ -293,6 +293,24 @@ The extractor also supports checkpoint recovery, allowing
 previously recorded model responses to be reused after an
 interruption.
 
+## Full Hadolint Analysis Results
+
+The complete Dockerfile dataset was analyzed using Hadolint version 2.15.0. Since no applicable rule mappings were identified from the security requirement differences, all available Hadolint rules were used.
+
+| Metric | Result |
+|---|---:|
+| Dockerfiles attempted | 795,134 |
+| Successfully analyzed | 795,132 |
+| Failed Dockerfiles | 2 |
+| Total violations | 2,261,830 |
+| Successful analysis rate | 99.9997% |
+
+During the initial dataset analysis, Hadolint encountered an internal error associated with rule DL3000. To address this issue, fault-tolerant batch processing was implemented to isolate problematic Dockerfiles and continue analyzing the remaining files.
+
+SQLite-based checkpoint recovery was also implemented to preserve completed batches and allow interrupted scans to resume without repeating completed work.
+
+The final results are stored in `hadolint_results.csv`, and failed Dockerfiles are documented in `hadolint_errors.txt`.
+
 ## Limitations
 
 - Gemma may generate inconsistent KDE names or incorrectly associate requirements with resources.
