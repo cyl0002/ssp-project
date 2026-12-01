@@ -1,6 +1,23 @@
 
 # Continuous Security Requirements Analysis
 
+
+## Team Information
+
+- Name: Chrystal Lee
+- Banner ID: 904300391
+- Auburn Email: cyl0002
+
+- Name: Sahana Donti
+- Banner ID: 
+- Auburn Email: szd0137
+
+## Large Language Model
+
+- Model: Google Gemma 3 1B IT
+- Model ID: `google/gemma-3-1b-it`
+- Model Source: https://huggingface.co/google/gemma-3-1b-it
+
 ## Project Overview
 
 This project automates the extraction, comparison, and analysis of Docker CIS security requirements. It uses a large language model to extract key data elements (KDEs) and security requirements from two versions of Docker CIS benchmark documents.
@@ -310,6 +327,54 @@ During the initial dataset analysis, Hadolint encountered an internal error asso
 SQLite-based checkpoint recovery was also implemented to preserve completed batches and allow interrupted scans to resume without repeating completed work.
 
 The final results are stored in `hadolint_results.csv`, and failed Dockerfiles are documented in `hadolint_errors.txt`.
+
+
+## Final Release and Deliverables
+
+The packaged executable and complete analysis results are available at:
+
+https://github.com/cyl0002/ssp-project/releases/tag/v1.0.0
+
+### Running the Prebuilt Executable
+
+Download `ssp-project-linux-x86_64.tar.gz` from the GitHub release.
+
+Extract the archive:
+
+    tar -xzf ssp-project-linux-x86_64.tar.gz
+
+Run the executable:
+
+    ./ssp-project/ssp-project inputs/docker-cis-v0.pdf inputs/docker-cis-v1.pdf dockerfiles
+
+The executable requires a compatible Linux or WSL environment,
+Hadolint, and Hugging Face access to the Gemma model.
+
+### Final Analysis Results
+
+Download `ssp-project-results.tar.gz` from the GitHub release.
+
+The archive includes:
+
+- Two KDE YAML files
+- Complete LLM response log
+- Element name differences
+- Element requirement differences
+- Hadolint rule mapping report
+- Full Hadolint CSV results
+- Hadolint error log
+
+The large CSV file is distributed through GitHub Releases
+rather than directly in the source repository.
+
+### Resuming Large Dataset Analysis
+
+The supplemental checkpoint scanner can be executed using:
+
+    python scan_with_checkpoints.py
+
+Completed batches are stored in a SQLite database.
+If interrupted, rerun the same command to resume analysis.
 
 ## Limitations
 
