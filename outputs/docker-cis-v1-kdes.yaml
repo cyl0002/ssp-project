@@ -1,0 +1,159 @@
+element1:
+  name: /etc/default/docker
+  requirements:
+  - Ensure that the /etc/default/docker file ownership is set to root:root
+element2:
+  name: /etc/docker
+  requirements:
+  - Ensure sensitive host system directories are not mounted on containers
+  - Ensure that /etc/docker directory permissions are set to 755 or more restrictively
+  - Ensure that CPU priority is set appropriately on containers
+  - Ensure that incoming container traffic is bound to a specific host interface
+  - Ensure that the container's root filesystem is mounted as read only
+  - Ensure that the memory usage for containers is limited
+  - Ensure that, if applicable, SELinux security options are set
+element3:
+  name: /etc/sysconfig/docker
+  requirements:
+  - Ensure that the /etc/sysconfig/docker file ownership is set to root:root
+element4:
+  name: /usr/bin/runc
+  requirements:
+  - Ensure the container host has been Hardened
+element5:
+  name: /var/lib/docker
+  requirements:
+  - Ensure only trusted users are allowed to control Docker daemon
+element6:
+  name: AOS Storage Driver
+  requirements:
+  - Ensure aufs storage driver is not used
+element7:
+  name: AppArmor Profile
+  requirements:
+  - Ensure that, if applicable, an AppArmor Profile is enabled
+element8:
+  name: container
+  requirements:
+  - Ensure that container health is checked at runtime
+  - Ensure that unnecessary packages are not installed in the container
+element9:
+  name: Containerd socket file ownership
+  requirements:
+  - Ensure that the Containerd socket file ownership is set to root:root
+element10:
+  name: Docker
+  requirements:
+  - Ensure TLS authentication for Docker daemon is configured
+  - Ensure Userland Proxy is Disabled
+  - Ensure all signed artifacts are validated
+  - Ensure aufs storage driver is not used
+  - Ensure centralized and remote logging is configured
+  - Ensure containers are restricted from acquiring new privileges
+  - Ensure insecure registries are not used
+  - Ensure live restore is enabled
+  - Ensure only verified packages are installed
+  - Ensure that Docker commands always make use of the latest version of their image
+  - Ensure that HEALTHCHECK instructions have been added to container images
+  - Ensure the default ulimit is configured appropriately
+element11:
+  name: Docker containers
+  requirements:
+  - Ensure a separate partition for containers has been created
+  - Ensure auditing is configured for the Docker daemon
+  - Ensure only trusted users are allowed to control Docker daemon
+element12:
+  name: Docker Daemon
+  requirements:
+  - Ensure Docker is allowed to make changes to iptables
+  - Run the Docker daemon as a non-root user, if possible
+element13:
+  name: Docker Daemon TLS Authentication
+  requirements:
+  - Ensure TLS authentication for Docker daemon is configured
+element14:
+  name: Docker image
+  requirements:
+  - Ensure only verified packages are installed
+element15:
+  name: Docker Registry
+  requirements:
+  - Ensure insecure registries are not used
+element16:
+  name: Docker Resource
+  requirements:
+  - Ensure secrets are not stored in Dockerfiles
+  - Ensure setuid and setgid permissions are removed
+  - Ensure that COPY is used instead of ADD in Dockerfiles
+  - Ensure that authorization for Docker client commands is enabled
+  - Ensure the default cgroup usage has been confirmed
+  - Ensure update instructions are not used alone in Dockerfiles
+element17:
+  name: docker.service
+  requirements:
+  - Ensure that the docker.service file ownership is set to root:root
+element18:
+  name: docker.socket
+  requirements:
+  - Ensure that docker.socket file ownership is set to root:root
+element19:
+  name: docker0
+  requirements:
+  - Ensure that Docker's default bridge "docker0" is not used
+element20:
+  name: healthcheck
+  requirements:
+  - Ensure that HEALTHCHECK instructions have been added to container images
+element21:
+  name: images
+  requirements:
+  - Ensure images are scanned and rebuilt to include security patches
+element22:
+  name: iptables
+  requirements:
+  - Ensure Docker is allowed to make changes to iptables
+element23:
+  name: Linux kernel capabilities
+  requirements:
+  - Ensure that Linux kernel capabilities are restricted within containers
+element24:
+  name: Network Traffic
+  requirements:
+  - Ensure network traffic is restricted between containers on the default bridge
+element25:
+  name: ports
+  requirements:
+  - Ensure that only needed ports are open on the container
+element26:
+  name: privileged containers
+  requirements:
+  - Ensure that privileged containers are not used
+element27:
+  name: registry certificate file ownership
+  requirements:
+  - Ensure that registry certificate file ownership is set to root:root
+element28:
+  name: root:docker
+  requirements:
+  - Ensure that the Docker socket file ownership is set to root:docker
+element29:
+  name: SELinux security options
+  requirements:
+  - Ensure that, if applicable, SELinux security options are set
+element30:
+  name: sshd
+  requirements:
+  - Ensure privileged ports are not mapped within containers
+  - Ensure that only needed ports are open on the container
+element31:
+  name: Swarm mode
+  requirements:
+  - Ensure swarm mode is not Enabled, if not needed
+element32:
+  name: TLS CA certificate file ownership
+  requirements:
+  - Ensure that TLS CA certificate file ownership is set to root:root
+element33:
+  name: User creation
+  requirements:
+  - Ensure that a user for the container has been created

@@ -1,0 +1,40 @@
+Failed Dockerfile: /home/chrys/ssp-project/dockerfiles/dokcerfiles/5ebbc604b27076c59dd0a03f37d186921de5fa60.Dockerfile
+Error: hadolint: Data.Text.Internal.Fusion.Common.index: Index too large
+CallStack (from HasCallStack):
+  error, called at libraries/text/src/Data/Text/Internal/Fusion/Common.hs:1204:24 in text-2.1.2-d177:Data.Text.Internal.Fusion.Common
+  streamError, called at libraries/text/src/Data/Text/Internal/Fusion/Common.hs:1104:33 in text-2.1.2-d177:Data.Text.Internal.Fusion.Common
+  indexI, called at libraries/text/src/Data/Text/Internal/Fusion.hs:271:9 in text-2.1.2-d177:Data.Text.Internal.Fusion
+  index, called at libraries/text/src/Data/Text.hs:1835:13 in text-2.1.2-d177:Data.Text
+  index, called at src/Hadolint/Rule/DL3000.hs:24:50 in hadolint-2.15.0-inplace:Hadolint.Rule.DL3000
+HasCallStack backtrace:
+  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:169:13 in ghc-internal:GHC.Internal.Exception
+  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:204:5 in ghc-internal:GHC.Internal.Exception
+  error, called at libraries/text/src/Data/Text/Internal/Fusion/Common.hs:1204:24 in text-2.1.2-d177:Data.Text.Internal.Fusion.Common
+  streamError, called at libraries/text/src/Data/Text/Internal/Fusion/Common.hs:1104:33 in text-2.1.2-d177:Data.Text.Internal.Fusion.Common
+  indexI, called at libraries/text/src/Data/Text/Internal/Fusion.hs:271:9 in text-2.1.2-d177:Data.Text.Internal.Fusion
+  index, called at libraries/text/src/Data/Text.hs:1835:13 in text-2.1.2-d177:Data.Text
+  index, called at src/Hadolint/Rule/DL3000.hs:24:50 in hadolint-2.15.0-inplace:Hadolint.Rule.DL3000
+
+
+
+============================================================
+Failed Dockerfile: /home/chrys/ssp-project/dockerfiles/dokcerfiles/278746914.Dockerfile
+Error: hadolint: Data.Text.Internal.Fusion.Common.index: Index too large
+CallStack (from HasCallStack):
+  error, called at libraries/text/src/Data/Text/Internal/Fusion/Common.hs:1204:24 in text-2.1.2-d177:Data.Text.Internal.Fusion.Common
+  streamError, called at libraries/text/src/Data/Text/Internal/Fusion/Common.hs:1104:33 in text-2.1.2-d177:Data.Text.Internal.Fusion.Common
+  indexI, called at libraries/text/src/Data/Text/Internal/Fusion.hs:271:9 in text-2.1.2-d177:Data.Text.Internal.Fusion
+  index, called at libraries/text/src/Data/Text.hs:1835:13 in text-2.1.2-d177:Data.Text
+  index, called at src/Hadolint/Rule/DL3000.hs:24:50 in hadolint-2.15.0-inplace:Hadolint.Rule.DL3000
+HasCallStack backtrace:
+  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:169:13 in ghc-internal:GHC.Internal.Exception
+  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:204:5 in ghc-internal:GHC.Internal.Exception
+  error, called at libraries/text/src/Data/Text/Internal/Fusion/Common.hs:1204:24 in text-2.1.2-d177:Data.Text.Internal.Fusion.Common
+  streamError, called at libraries/text/src/Data/Text/Internal/Fusion/Common.hs:1104:33 in text-2.1.2-d177:Data.Text.Internal.Fusion.Common
+  indexI, called at libraries/text/src/Data/Text/Internal/Fusion.hs:271:9 in text-2.1.2-d177:Data.Text.Internal.Fusion
+  index, called at libraries/text/src/Data/Text.hs:1835:13 in text-2.1.2-d177:Data.Text
+  index, called at src/Hadolint/Rule/DL3000.hs:24:50 in hadolint-2.15.0-inplace:Hadolint.Rule.DL3000
+
+
+
+============================================================

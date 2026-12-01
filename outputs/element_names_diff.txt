@@ -1,0 +1,22 @@
+/boot
+/dev
+/etc
+/lib
+/proc
+/sys
+/usr
+docker exec
+ensure that linux kernel capabilities are restricted within containers
+ensure that privileged containers are not used
+host devices are not directly exposed to containers
+host's ipc namespace is not shared
+host's process namespace is not shared
+host_user_namespaces
+on-failure
+registry certificate file ownership
+runc
+swarm
+swarm manager
+swarm overlay networks
+swarm services
+tls ca certificate file ownership

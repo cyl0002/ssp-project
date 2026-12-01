@@ -1,0 +1,32 @@
+/boot,ensure sensitive host system directories are not mounted on containers
+/dev,ensure sensitive host system directories are not mounted on containers
+/etc,ensure sensitive host system directories are not mounted on containers
+/etc/docker,ensure mount propagation mode is not set to shared
+/etc/docker,ensure that the default ulimit is overwritten at runtime if needed
+/etc/docker,ensure that the host's uts namespace is not shared
+/etc/docker,ensure that, if applicable, selinux security options are set
+/etc/docker,ensure the default seccomp profile is not disabled
+/lib,ensure sensitive host system directories are not mounted on containers
+/proc,ensure sensitive host system directories are not mounted on containers
+/sys,ensure sensitive host system directories are not mounted on containers
+/usr,ensure sensitive host system directories are not mounted on containers
+/var/lib/docker,ensure auditing is configured for docker files and directories - /run/containerd
+/var/lib/docker,ensure auditing is configured for the docker daemon
+docker exec,ensure that docker exec commands are not used with the privileged option
+docker exec,ensure that docker exec commands are not used with the user=root option
+docker exec,ensure that the container is restricted from acquiring additional privileges
+ensure that linux kernel capabilities are restricted within containers,ensure that linux kernel capabilities are restricted within containers
+ensure that privileged containers are not used,ensure that privileged containers are not used
+host devices are not directly exposed to containers,ensure that host devices are not directly exposed to containers
+host's ipc namespace is not shared,ensure that the host's ipc namespace is not shared
+host's process namespace is not shared,ensure that the host's process namespace is not shared
+host_user_namespaces,ensure that the host's user namespaces are not shared
+on-failure,ensure that the 'on-failure' container restart policy is set to '5'
+registry certificate file ownership,ensure that registry certificate file ownership is set to root:root
+runc,ensure the container host has been hardened
+swarm,ensure that the minimum number of manager nodes have been created in a swarm
+swarm manager,ensure that swarm manager is run in auto-lock mode
+swarm manager,ensure that the swarm manager auto-lock key is rotated periodically
+swarm overlay networks,ensure that all docker swarm overlay networks are encrypted
+swarm services,ensure that swarm services are bound to a specific host interface
+tls ca certificate file ownership,ensure that tls ca certificate file ownership is set to root:root
